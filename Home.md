@@ -2,7 +2,6 @@
 -- Memory Map --
 ----------------
 -- 0000 to 3FFF RAM 16K
-
 -- 4000 to BFFF Unallocated 32K
 
 -- C000 to FFFF ROM 16K (Excludes FCE0-FCE3 and FFE0-FFE5)
