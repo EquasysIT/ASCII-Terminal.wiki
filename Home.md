@@ -3,70 +3,70 @@
 ----------------
 -- Memory Map --
 ----------------
--- 0000 to 3FFF RAM 16K
--- 4000 to 41FF WOZMON 512 Bytes
--- 4200 to 7FFF Unallocated
--- 8000 to BFDF BBC BASIC
--- BFE0 to BFFF I/O
--- C000 to FFFF ROM 16K - MOS
+-- 0000 to 3FFF RAM 16K  
+-- 4000 to 41FF WOZMON 512 Bytes  
+-- 4200 to 7FFF Unallocated  
+-- 8000 to BFDF BBC BASIC  
+-- BFE0 to BFFF I/O  
+-- C000 to FFFF ROM 16K - MOS  
+  
+-- I/O ports within memory map  
 
--- I/O ports within memory map
-
--- BFE0 - Terminal Status Register (trm_status)
--- 76543210
--- ||||||||___________ Terminal Busy Status (0 = not busy, 1 = busy)
--- |||||||____________ Not Used
--- ||||||_____________ Not Used
--- |||||______________ Not Used
--- ||||_______________ Not Used
--- |||________________ Not Used
--- ||_________________ Not Used
--- |__________________ Not Used
-
--- BFE1 - Terminal Control Register (trm_ctrl)
--- 76543210
--- ||||||||___________ Set Cursor On/Off State (0 = off, 1 = on)
--- |||||||____________ Set Cursor Flashing State (0 = no flash, 1 = flash)
--- ||||||_____________ Set Cursor Underline or Block (0 = block, 1 = underline)
--- |||||______________ Set Screen Mode (0 = 32 x 20, 1 = 64 x 40)
--- ||||_______________ Clear Screen - Writing a 1 will clear the screen
--- |||________________ Edit Mode on/off
--- ||_________________ Not Used
--- |__________________ Not Used
-
--- BFE2 - Interrupt Status Register (int_status)
--- 76543210
--- ||||||||___________ Key Pressed (0 = no, 1 = yes)
--- |||||||____________ Byte Received From UART (0 = no, 1 = yes)
--- ||||||_____________ Timer Crossing Zero (0 = no, 1 = yes)
--- |||||______________ Not Used
--- ||||_______________ Not Used
--- |||________________ Not Used
--- ||_________________ Not Used
--- |__________________ Terminal Interrupt Status (0 = no interrupt from the terminal, 1 = the terminal generated an interrupt)
-
--- BFE3 - Interrupt Control Register (int_ctrl)
--- 76543210
--- ||||||||___________ Enable/Disable Keyboard Interrupts (0 = disable, 1 = enable)
--- |||||||____________ Enable/Disable UART Byte Received Interrupts (0 = disable, 1 = enable)
--- ||||||_____________ Enable/Disable Timer Interrupts on Crossing Zero (0 = disable, 1 = enable)
--- |||||______________ Not Used
--- ||||_______________ Not Used
--- |||________________ Not Used
--- ||_________________ Not Used
--- |__________________ Not Used
-
--- BFE4 (wr_trm)       Send byte to terminal
--- BFE5 (re_key)       Read ASCII value of key pressed
--- BFE6 (re_uart)      Read ASCII value available over the UART interface (115200,8,1,N)
--- BFE7 (for_col)      Set foreground colour (0 = Black, 1 = Blue, 2 = Red, 3 = Magenta, 4 = Green, 5 = Cyan, 6 = Yellow, 7 = White, 8+ reserved)
--- BFE8 (bck_col)      Set background colour
--- BFE9 (bor_col)      Set border colour
--- BFEA (led)          Write to LED control port
--- BFEB (timer1_l)     Write to timer latch low byte
--- BFEC (timer1_h)     Write to timer latch high byte
--- BFED (edt_hcursor)  Read/Write Editor Horizontal Cursor Position
--- BFEE (edt_vcursor)  Read/Write Editor Vertical Cursor Position
--- BFEF (m_hcursor)    Read Main Horizontal Cursor Position
--- BFF0 (m_vcursor)    Read Main Vertical Cursor Position
--- BFF1 (r_ecursor)    Read ASCII value of character at Edit cursor position
+-- BFE0 - Terminal Status Register (trm_status)  
+-- 76543210  
+-- | | | | | | | |___________ Terminal Busy Status (0 = not busy, 1 = busy)  
+-- | | | | | | |____________ Not Used  
+-- | | | | | |_____________ Not Used  
+-- | | | | |______________ Not Used  
+-- | | | |_______________ Not Used  
+-- | | |________________ Not Used  
+-- | |_________________ Not Used  
+-- |__________________ Not Used  
+  
+-- BFE1 - Terminal Control Register (trm_ctrl)  
+-- 76543210  
+-- | | | | | | | |___________ Set Cursor On/Off State (0 = off, 1 = on)  
+-- | | | | | | |____________ Set Cursor Flashing State (0 = no flash, 1 = flash)  
+-- | | | | | |_____________ Set Cursor Underline or Block (0 = block, 1 = underline)  
+-- | | | | |______________ Set Screen Mode (0 = 32 x 20, 1 = 64 x 40)  
+-- | | | |_______________ Clear Screen - Writing a 1 will clear the screen  
+-- | | |________________ Edit Mode on/off  
+-- | |_________________ Not Used  
+-- |__________________ Not Used  
+  
+-- BFE2 - Interrupt Status Register (int_status)  
+-- 76543210  
+-- | | | | | | | |___________ Key Pressed (0 = no, 1 = yes)  
+-- | | | | | | |____________ Byte Received From UART (0 = no, 1 = yes)  
+-- | | | | | |_____________ Timer Crossing Zero (0 = no, 1 = yes)  
+-- | | | | |______________ Not Used  
+-- | | | |_______________ Not Used  
+-- | | |________________ Not Used  
+-- | |_________________ Not Used  
+-- |__________________ Terminal Interrupt Status (0 = no interrupt from the terminal, 1 = the terminal generated an interrupt)  
+  
+-- BFE3 - Interrupt Control Register (int_ctrl)  
+-- 76543210  
+-- | | | | | | | |___________ Enable/Disable Keyboard Interrupts (0 = disable, 1 = enable)  
+-- | | | | | | |____________ Enable/Disable UART Byte Received Interrupts (0 = disable, 1 = enable)  
+-- | | | | | |_____________ Enable/Disable Timer Interrupts on Crossing Zero (0 = disable, 1 = enable)  
+-- | | | | |______________ Not Used  
+-- | | | |_______________ Not Used  
+-- | | |________________ Not Used  
+-- | |_________________ Not Used  
+-- |__________________ Not Used  
+  
+-- BFE4 (wr_trm)       Send byte to terminal  
+-- BFE5 (re_key)       Read ASCII value of key pressed  
+-- BFE6 (re_uart)      Read ASCII value available over the UART interface (115200,8,1,N)  
+-- BFE7 (for_col)      Set foreground colour (0 = Black, 1 = Blue, 2 = Red, 3 = Magenta, 4 = Green, 5 = Cyan, 6 = Yellow, 7 = White, 8+ reserved)  
+-- BFE8 (bck_col)      Set background colour  
+-- BFE9 (bor_col)      Set border colour  
+-- BFEA (led)          Write to LED control port  
+-- BFEB (timer1_l)     Write to timer latch low byte  
+-- BFEC (timer1_h)     Write to timer latch high byte  
+-- BFED (edt_hcursor)  Read/Write Editor Horizontal Cursor Position  
+-- BFEE (edt_vcursor)  Read/Write Editor Vertical Cursor Position  
+-- BFEF (m_hcursor)    Read Main Horizontal Cursor Position  
+-- BFF0 (m_vcursor)    Read Main Vertical Cursor Position  
+-- BFF1 (r_ecursor)    Read ASCII value of character at Edit cursor position  
